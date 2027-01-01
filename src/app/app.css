@@ -1,0 +1,1237 @@
+:root {
+  --square-light: #efe8fb;
+  --square-dark: #8672c9;
+
+  --poster: Anton, Impact, 'Arial Narrow', sans-serif;
+  font: 500 1rem/1.45 Barlow, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--poster);
+  font-weight: 400;
+  line-height: 1;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+}
+
+button {
+  padding: 0 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--on-button);
+  background: var(--button);
+}
+
+button.plain {
+  padding: 0;
+  color: inherit;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.knight .light {
+  fill: var(--light);
+}
+
+.knight .shade {
+  fill: var(--shade);
+}
+
+.player-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+}
+
+.player-form label {
+  grid-column: 1 / -1;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.player-form input {
+  width: 100%;
+  padding: 0 0.875rem;
+  color: var(--on-key);
+  background: var(--key);
+}
+
+.player-form button {
+  color: var(--on-mine);
+  background: var(--mine);
+}
+
+.player-form button:hover {
+  background: var(--mine-bright);
+}
+
+.status {
+  min-height: 1.5rem;
+}
+
+.problem {
+  font-weight: 700;
+}
+
+.waiting {
+  padding: 2rem max(4vw, 1rem);
+  font-size: 1.25rem;
+  animation: appear 0s 1.5s both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* First screen: two knights, face to face */
+
+.welcome {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  --edge: clamp(1rem, 4vh, 3rem);
+  --title: clamp(5rem, min(25vw, 34vh), 24rem);
+  padding: var(--edge) 1rem;
+  background: linear-gradient(100deg, var(--mine) 50%, var(--theirs) 50.1%);
+}
+
+.welcome h1 {
+  position: relative;
+  font-size: var(--title);
+  line-height: 1;
+  color: var(--poster-text);
+  text-transform: uppercase;
+}
+
+.welcome .knight {
+  position: absolute;
+  top: calc(var(--edge) + var(--title) + 1vh);
+  width: max(52vw, 46dvh);
+}
+
+.welcome .knight.mine {
+  --light: var(--knight-mine);
+  --shade: var(--knight-mine-shade);
+  right: 49%;
+  transform: scaleX(-1);
+}
+
+.welcome .knight.theirs {
+  --light: var(--knight-theirs);
+  --shade: var(--knight-theirs-shade);
+  left: 49%;
+}
+
+@media (min-width: 34rem) {
+  .welcome .knight {
+    width: max(52vw, 70dvh);
+  }
+}
+
+/* With room to spare, they stand back so the card does not hide their faces. */
+@media (min-width: 56.01rem) {
+  .welcome .knight {
+    width: max(40vw, 68dvh);
+  }
+
+  .welcome .knight.mine {
+    right: calc(50% + 6rem);
+  }
+
+  .welcome .knight.theirs {
+    left: calc(50% + 6rem);
+  }
+}
+
+.bill {
+  position: relative;
+  align-self: end;
+  width: min(100%, 25rem);
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.5rem;
+  color: var(--on-panel);
+  background: var(--panel);
+  box-shadow: 0.625rem 0.625rem 0 var(--shadow);
+}
+
+.bill > p:first-child {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.bill .small {
+  font-size: 0.875rem;
+  color: var(--panel-soft);
+}
+
+/* Game list */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.875rem max(4vw, 1rem);
+  color: var(--on-panel);
+  background: var(--panel);
+}
+
+.wordmark {
+  text-decoration: none;
+  font: 400 2rem/1.3 var(--poster);
+  text-transform: uppercase;
+}
+
+.top .player-form {
+  width: min(100%, 24rem);
+}
+
+.billing {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding: clamp(1.75rem, 4vw, 3.5rem) max(4vw, 1rem) 1rem;
+  color: var(--on-mine);
+  background: var(--mine);
+}
+
+.billing > :not(.knight) {
+  position: relative;
+}
+
+.billing .knight {
+  --light: var(--knight-mine);
+  --shade: var(--knight-mine-shade);
+  position: absolute;
+  right: max(-4vw, -4rem);
+  top: 6%;
+  height: 135%;
+}
+
+.billing h1 {
+  max-width: 75%;
+  font-size: clamp(3.5rem, 13vw, 12rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.record {
+  display: flex;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.record div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.record dt {
+  font-weight: 700;
+}
+
+.record dd {
+  font: 400 clamp(2.25rem, 6vw, 4.5rem) / 1.05 var(--poster);
+}
+
+.billing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.billing-actions button:hover:enabled {
+  background: var(--button-hover);
+}
+
+.record-bar {
+  display: flex;
+  height: 1rem;
+}
+
+.record-bar .won {
+  background: var(--on-mine);
+}
+
+.record-bar .drew {
+  background: var(--tint);
+}
+
+.record-bar .lost {
+  background: var(--theirs);
+}
+
+.card {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(1.5rem, 3vw, 3rem) max(4vw, 1rem) 4rem;
+}
+
+.day h2 {
+  padding-bottom: 0.625rem;
+  font-size: 1.5rem;
+  border-bottom: 4px solid currentColor;
+}
+
+.bout {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 14rem 9rem;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0.625rem 0.75rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bout .outcome,
+.bout .opponent {
+  font: 400 1.75rem/1.3 var(--poster);
+}
+
+.bout .opponent {
+  overflow-wrap: anywhere;
+}
+
+.bout small {
+  margin-left: 0.25rem;
+  font: 500 1rem Barlow, system-ui, sans-serif;
+  color: var(--text-soft);
+}
+
+.bout .how,
+.bout .pace {
+  color: var(--text-soft);
+}
+
+.bout .pace {
+  text-align: right;
+}
+
+.bout.won .outcome {
+  color: var(--mine-text);
+}
+
+.bout.lost .outcome {
+  color: var(--theirs-text);
+}
+
+.bout.drew .outcome,
+.bout.none .outcome {
+  color: var(--text-soft);
+}
+
+@media (hover: hover) {
+  .bout:hover {
+    color: var(--on-mine);
+    background: var(--mine);
+  }
+
+  .bout.lost:hover {
+    color: var(--on-theirs);
+    background: var(--theirs);
+  }
+
+  .bout.drew:hover,
+  .bout.none:hover {
+    color: var(--text);
+    background: var(--tint);
+  }
+
+  .bout[href]:hover :is(.outcome, .how, .pace, small) {
+    color: inherit;
+  }
+}
+
+.more {
+  justify-self: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+}
+
+.more:hover:enabled {
+  background: var(--button-hover);
+}
+
+/* Review: the ground itself shows who is winning */
+
+.review {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25rem;
+}
+
+.arena {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--theirs);
+}
+
+.tide {
+  position: absolute;
+  inset: 0 -5%;
+  background: var(--mine);
+  /* From 6% beyond one edge to 6% beyond the other, so the slant clears the corners. */
+  transform: translateY(calc(106% - var(--mine) * 1.12%)) skewY(-4deg);
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tide.from-top {
+  transform: translateY(calc(-106% + var(--mine) * 1.12%)) skewY(-4deg);
+}
+
+.ring {
+  /* A multiple of 8, so that every square is a whole number of pixels. */
+  --size: round(down, min(calc(100vw - 25rem - 4rem), calc(100dvh - 9.5rem)), 8px);
+  position: relative;
+  width: var(--size);
+}
+
+.tally {
+  display: none;
+}
+
+.board {
+  position: relative;
+  background: var(--panel);
+  box-shadow: 0 0 0 0.375rem var(--panel);
+}
+
+.board > .cg-wrap {
+  width: var(--size);
+  aspect-ratio: 1;
+}
+
+.board cg-board {
+  background: repeating-conic-gradient(var(--square-dark) 0 25%, var(--square-light) 0 50%) 0 0 / 25% 25%;
+}
+
+.board square.last-move {
+  background: rgb(255 196 61 / 0.55);
+}
+
+.board square.selected {
+  background: rgb(255 82 51 / 0.55);
+}
+
+.board square.check {
+  background: radial-gradient(circle, #ff2a2a 20%, rgb(255 42 42 / 0) 72%);
+}
+
+.board square.move-dest {
+  background: radial-gradient(circle, rgb(21 11 54 / 0.45) 20%, transparent 21%);
+}
+
+.board square.oc.move-dest {
+  background: radial-gradient(circle, transparent 78%, rgb(21 11 54 / 0.45) 79%);
+}
+
+.board square.move-dest:hover {
+  background: rgb(255 82 51 / 0.45);
+}
+
+.board .cg-wrap .cg-shapes {
+  opacity: 0.85;
+}
+
+.board .cg-wrap coords {
+  font: 700 0.6875rem/1.2 Barlow, system-ui, sans-serif;
+  color: #150b36;
+  opacity: 0.75;
+}
+
+.board .cg-wrap coords.ranks {
+  top: 0;
+  left: 3px;
+}
+
+.board .cg-wrap coords.ranks coord {
+  transform: none;
+}
+
+.board .cg-wrap coords.files {
+  bottom: 1px;
+  left: 0;
+  height: auto;
+  text-align: right;
+  text-transform: none;
+}
+
+.board .cg-wrap coords.files coord {
+  padding-right: 4px;
+}
+
+.promotion {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  background: rgb(21 11 54 / 0.75);
+}
+
+.promotion button {
+  min-width: 13rem;
+  min-height: 3.5rem;
+  font: 400 1.75rem/1 var(--poster);
+  color: var(--on-key);
+  background: var(--key);
+}
+
+.promotion button:hover {
+  color: var(--on-mine);
+  background: var(--mine);
+}
+
+.promotion .quiet {
+  min-height: 2.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: none;
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  min-width: min(100%, 20rem);
+  max-width: 100%;
+  min-height: 3rem;
+  margin: 0.375rem -0.375rem;
+  padding: 0.25rem 0.375rem 0.25rem 0.875rem;
+  color: var(--on-panel);
+  background: var(--panel);
+}
+
+.plate::before {
+  content: '';
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--theirs);
+  box-shadow: 0 0 0 2px var(--on-panel);
+}
+
+.plate.mine::before {
+  background: var(--mine);
+}
+
+.plate .name {
+  font: 400 1.5rem/1.2 var(--poster);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plate .rating {
+  color: var(--panel-soft);
+}
+
+.clock {
+  margin-left: auto;
+  padding: 0.125rem 0.625rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--panel-soft);
+}
+
+.clock.running {
+  color: var(--on-key);
+  background: var(--key);
+}
+
+.corner {
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  color: var(--on-panel);
+  background: var(--panel);
+}
+
+.corner > * {
+  flex: none;
+}
+
+.corner :focus-visible {
+  outline-offset: -3px;
+}
+
+.corner nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 1.25rem 0;
+}
+
+.corner nav a {
+  padding: 0.5rem 0;
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+
+.verdict {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 5rem;
+  padding: 0 1.25rem 0.5rem;
+}
+
+.verdict strong {
+  font: 400 3.5rem/1.1 var(--poster);
+}
+
+.verdict p {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.verdict .note {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #150b36;
+}
+
+.accuracy {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+}
+
+.accuracy > div {
+  min-width: 0;
+  padding: 0.375rem 1.25rem;
+  color: var(--on-mine);
+  background: var(--mine);
+}
+
+.accuracy > .theirs {
+  text-align: right;
+  color: var(--on-theirs);
+  background: var(--theirs);
+}
+
+.accuracy span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.accuracy strong {
+  font: 400 1.75rem/1.2 var(--poster);
+}
+
+.accuracy > p {
+  align-self: center;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--panel-soft);
+}
+
+.scorecard-note {
+  padding: 0.5rem 1.25rem;
+}
+
+/* Your share of the winning chances, rising from the bottom */
+.graph {
+  position: relative;
+  height: 4.5rem;
+  background: var(--theirs);
+}
+
+.graph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.graph path {
+  fill: var(--mine);
+}
+
+.graph line {
+  stroke: var(--panel);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph i {
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.3125rem;
+  border-radius: 50%;
+  border: 1.5px solid #150b36;
+}
+
+.graph b {
+  position: absolute;
+  inset-block: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--on-panel);
+  box-shadow: 0 0 0 1px var(--panel);
+}
+
+.graph input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.graph:has(input:focus-visible) {
+  outline: 3px solid var(--on-panel);
+  outline-offset: -3px;
+}
+
+.lines {
+  padding: 0.25rem 1.25rem 0.375rem;
+  background: var(--panel-inset);
+}
+
+.lines-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--panel-soft);
+}
+
+.lines-head button {
+  min-height: 2.25rem;
+  padding: 0;
+  color: var(--on-panel);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.lines ol {
+  height: 4.875rem;
+  overflow: hidden;
+}
+
+.lines li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  height: 1.625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lines li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tabs button {
+  color: var(--panel-soft);
+  background: none;
+  border-bottom: 3px solid var(--panel-hover);
+}
+
+.tabs button[aria-selected='true'] {
+  color: var(--on-panel);
+  border-color: var(--mine);
+}
+
+.corner .moves {
+  position: relative;
+  flex: 1 0 8rem;
+  height: 8rem;
+  overflow-y: auto;
+  padding: 0.5rem 1.25rem;
+  scrollbar-color: var(--panel-hover) transparent;
+}
+
+.moves li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 1fr;
+  align-items: center;
+}
+
+.moves li > span,
+.moves li > i {
+  color: var(--panel-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.moves li > i {
+  padding-left: 0.625rem;
+}
+
+.moves button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.125rem;
+  padding: 0 0.625rem;
+  text-align: left;
+  font-size: 1.0625rem;
+  color: var(--on-panel);
+  background: none;
+}
+
+.moves button:hover:enabled {
+  background: var(--panel-hover);
+}
+
+.moves button[aria-current],
+.moves button[aria-current]:hover {
+  color: var(--on-mine);
+  background: var(--mine);
+}
+
+.own {
+  margin-top: 0.75rem;
+  padding: 0.625rem;
+  background: var(--panel-inset);
+}
+
+.own button {
+  display: inline-flex;
+}
+
+.own p {
+  padding: 0 0.625rem;
+  color: var(--panel-soft);
+}
+
+.own .return {
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.report {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report th {
+  padding: 0.125rem 0;
+  text-align: left;
+  font-weight: 500;
+}
+
+.report tbody th {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.25rem;
+}
+
+.report thead th {
+  max-width: 6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--panel-soft);
+}
+
+.report thead th + th {
+  padding-left: 0.625rem;
+}
+
+.report td {
+  width: 6rem;
+}
+
+.report td button {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.report td button:disabled {
+  opacity: 0.6;
+}
+
+.result {
+  margin-top: 0.75rem;
+  color: var(--panel-soft);
+}
+
+.result b {
+  color: var(--on-panel);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.controls button {
+  min-height: 3.5rem;
+  padding: 0;
+  color: var(--on-key);
+  background: var(--key);
+  border-right: 1px solid var(--rule);
+}
+
+.controls button:last-child {
+  border: 0;
+}
+
+.controls button:hover {
+  color: var(--on-mine);
+  background: var(--mine);
+}
+
+.controls svg {
+  display: block;
+  width: 1.75rem;
+  margin: auto;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* On short screens the moves matter more than the second and third line. */
+@media (max-height: 46rem) and (min-width: 56.01rem) {
+  .lines ol {
+    height: 1.625rem;
+  }
+
+  .graph {
+    height: 3.5rem;
+  }
+}
+
+/* Settings */
+
+.settings {
+  width: min(100% - 1.5rem, 36rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 0;
+  color: var(--on-panel);
+  background: var(--panel);
+}
+
+.settings::backdrop {
+  background: rgb(10 5 25 / 0.6);
+}
+
+.settings > div {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.settings header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings h2 {
+  font-size: 2rem;
+}
+
+.settings fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings legend {
+  padding: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.settings button {
+  color: var(--on-mine);
+  background: var(--mine);
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.look {
+  display: grid;
+  align-content: end;
+  min-height: 8rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  color: var(--on-panel);
+  background: linear-gradient(100deg, var(--mine) 50%, var(--theirs) 50.5%) top / 100% 3.25rem no-repeat, var(--panel);
+  box-shadow: 0 0 0 1px var(--panel-soft);
+}
+
+.look small {
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--panel-soft);
+}
+
+.settings input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  min-height: 0;
+}
+
+.settings label:has(input[type='radio']:checked) {
+  outline: 4px solid var(--mine);
+  outline-offset: 2px;
+}
+
+.settings label:has(input:focus-visible) {
+  outline: 4px solid currentColor;
+  outline-offset: 2px;
+}
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.boards label {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.swatch {
+  aspect-ratio: 2;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.375rem;
+  height: 1.375rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--mine);
+}
+
+.unavailable {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 2rem max(8vw, 1rem);
+  color: var(--on-theirs);
+  background: var(--theirs);
+}
+
+.unavailable h1 {
+  font-size: clamp(3rem, 9vw, 7rem);
+}
+
+.unavailable p {
+  font-size: 1.25rem;
+}
+
+.unavailable a {
+  margin-right: 1.5rem;
+  font-weight: 700;
+}
+
+/* Narrow windows and phones: the board comes first, then its buttons */
+@media (max-width: 56rem) {
+  .review {
+    display: block;
+  }
+
+  .ring {
+    --size: round(down, min(calc(100vw - 1.75rem), max(20rem, calc(100dvh - 13rem))), 8px);
+  }
+
+  .tally {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    font: 400 2.5rem/3.25rem var(--poster);
+    color: var(--poster-text);
+  }
+
+  .plate {
+    min-width: 0;
+    max-width: calc(100% - 5rem);
+  }
+
+  .arena {
+    padding: 0.5rem 0.875rem;
+  }
+
+  .corner {
+    position: static;
+    height: auto;
+    min-height: 40dvh;
+    overflow: visible;
+  }
+
+  .controls {
+    order: -1;
+  }
+
+  /* It is above the board instead. */
+  .verdict strong {
+    display: none;
+  }
+
+  .moves {
+    max-height: 18rem;
+  }
+
+  .moves button {
+    min-height: 2.75rem;
+  }
+
+  .bout {
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    padding-inline: 0.25rem;
+  }
+
+  .bout .outcome,
+  .bout .opponent {
+    font-size: 1.375rem;
+  }
+
+  .bout .opponent {
+    grid-column: 2 / -1;
+  }
+
+  .bout .how {
+    grid-column: 2;
+  }
+
+  .billing .knight {
+    height: 74%;
+    top: 8%;
+    right: -3rem;
+  }
+
+  .billing h1 {
+    max-width: 100%;
+  }
+
+  .billing-actions {
+    margin-top: 0.75rem;
+  }
+
+  .welcome {
+    grid-template-rows: auto minmax(20vh, 1fr) auto;
+  }
+
+  .welcome .bill {
+    grid-row: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tide {
+    transition: none;
+  }
+}

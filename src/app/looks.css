@@ -1,0 +1,111 @@
+/* The looks. Each is only a list of colours; every other rule uses these names. */
+
+/* Bold: a fight between two corners. You are tomato, your opponent is violet. */
+:root,
+[data-look='bold'] {
+  color-scheme: light;
+  /* The two corners, and what is written on them */
+  --mine: #ff5233;
+  --mine-bright: #ff7a61;
+  --on-mine: #150b36;
+  --theirs: #3a2494;
+  --on-theirs: #ffffff;
+  --poster-text: #ffffff;
+  /* The same two, dark enough for words on the page */
+  --mine-text: #d5311a;
+  --theirs-text: #3a2494;
+  --page: #f1ecfc;
+  --text: #150b36;
+  --text-soft: #57497f;
+  --rule: #cfc4ee;
+  --tint: #c9bdf0;
+  /* Panels, such as the one beside the board */
+  --panel: #150b36;
+  --on-panel: #ffffff;
+  --panel-soft: #c9bdf0;
+  --panel-inset: #2a1873;
+  --panel-hover: #3a2494;
+  --button: #150b36;
+  --on-button: #ffffff;
+  --button-hover: #3a2494;
+  --key: #ffffff;
+  --on-key: #150b36;
+  --knight-mine: #ffffff;
+  --knight-mine-shade: #ffc3b5;
+  --knight-theirs: #150b36;
+  --knight-theirs-shade: #05020f;
+  /* Chart bars, checked for contrast and colour blindness */
+  --bar-mine: #ec4425;
+  --bar-theirs: #5a41c4;
+  --shadow: rgb(21 11 54 / 0.35);
+}
+
+[data-look='soft'] {
+  color-scheme: light;
+  --mine: #f2ab9a;
+  --mine-bright: #f7c1b4;
+  --on-mine: #2d2743;
+  --theirs: #b1aadb;
+  --on-theirs: #2d2743;
+  --poster-text: #ffffff;
+  --mine-text: #ad422c;
+  --theirs-text: #5a4fa3;
+  --page: #faf8fd;
+  --text: #2d2743;
+  --text-soft: #6b6485;
+  --rule: #e2dcef;
+  --tint: #ddd7ee;
+  --panel: #ffffff;
+  --on-panel: #2d2743;
+  --panel-soft: #6b6485;
+  --panel-inset: #f3f0fa;
+  --panel-hover: #e6e1f4;
+  --button: #5a5088;
+  --on-button: #ffffff;
+  --button-hover: #6d629f;
+  --key: #f3f0fa;
+  --on-key: #2d2743;
+  --knight-mine: #fffaf8;
+  --knight-mine-shade: #f9d8cf;
+  --knight-theirs: #6a609e;
+  --knight-theirs-shade: #574d8a;
+  /* Chart bars, checked for contrast and colour blindness */
+  --bar-mine: #d9684f;
+  --bar-theirs: #7a6ec4;
+  --shadow: rgb(45 39 67 / 0.12);
+}
+
+[data-look='night'] {
+  color-scheme: dark;
+  --mine: #cc7462;
+  --mine-bright: #da8a79;
+  --on-mine: #17121f;
+  --theirs: #433b70;
+  --on-theirs: #f1eef8;
+  --poster-text: #f1eef8;
+  --mine-text: #ee9683;
+  --theirs-text: #aca2e2;
+  --page: #16131d;
+  --text: #ebe8f2;
+  --text-soft: #a9a2bd;
+  --rule: #342e44;
+  --tint: #4a4360;
+  --panel: #1f1b29;
+  --on-panel: #ebe8f2;
+  --panel-soft: #a9a2bd;
+  --panel-inset: #2a2537;
+  --panel-hover: #3a3350;
+  --button: #4a4168;
+  --on-button: #ffffff;
+  --button-hover: #5c5280;
+  --key: #2a2537;
+  --on-key: #ebe8f2;
+  --knight-mine: #f1e4e0;
+  --knight-mine-shade: #dcb0a5;
+  --knight-theirs: #1f1b29;
+  --knight-theirs-shade: #100d17;
+  /* Chart bars, checked for contrast and colour blindness */
+  --bar-mine: #d56a55;
+  --bar-theirs: #8377cf;
+  --shadow: rgb(0 0 0 / 0.4);
+}
