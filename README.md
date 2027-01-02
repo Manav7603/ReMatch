@@ -13,6 +13,7 @@ npm install
 npm run dev
 ```
 
+
 Then open http://localhost:5173.
 
 | Command | What it does |
@@ -21,6 +22,11 @@ Then open http://localhost:5173.
 | `npm run typecheck` | Checks the code for type errors |
 | `npm test` | Runs the automatic tests |
 | `npm run build` | Checks the code and makes the version to publish |
+
+<img width="1431" height="814" alt="image" src="https://github.com/user-attachments/assets/5279ef92-25e3-44d8-b806-9c5afc7fbe8e" />
+
+<img width="1436" height="809" alt="image" src="https://github.com/user-attachments/assets/84330412-6cb2-41d6-b5fc-a663db682e23" />
+
 
 ## Folders
 
